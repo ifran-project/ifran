@@ -1,0 +1,25 @@
+# R2Lab provisioner get_token role.
+
+# Input:
+# - r2lab_token: str | None
+# - reservation_params: R2LabReservationParams
+
+# Output:
+# - r2lab_token
+---
+- name: Fetch R2Lab access token if missing
+  ansible.builtin.uri:
+    url: "{{ reservation_params.r2lab_api_url }}/auth/login"
+    method: POST
+    body_format: json
+    body:
+      email: "{{ reservation_params.email }}"
+      password: "{{ reservation_params.password }}"
+    status_code: 200
+    validate_certs: false         # XXX: remove, just for local tests
+  register: token_response
+  when: not r2lab_token | default(None)
+
+- name: Get R2Lab access token if it was fetched
+  ansible.builtin.set_fact:
+    r2lab_token: "{{ r2lab_token if r2lab_token | default(None) else token_response.json.access_token }}"
