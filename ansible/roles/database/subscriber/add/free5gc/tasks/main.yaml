@@ -105,12 +105,12 @@
             "ueId": "imsi-{{ ue_config.supi }}",
             "smPolicySnssaiData": {
             {% for subscription in ue_config.subscriptions %}
-              {% set snssai = '%02d' | format(subscription.snssai.sst) ~ subscription.snssai.sd if subscription.snssai.sd else '%02d' | format(subscription.snssai.sst) %}
+              {% set snssai = '%02d' | format(subscription.snssai.sst) ~ (subscription.snssai.sd | lower) if subscription.snssai.sd else '%02d' | format(subscription.snssai.sst) %}
               "{{ snssai }}": {
                 "snssai": {
                   "sst": {{ subscription.snssai.sst }},
                 {% if subscription.snssai.sd %}
-                  "sd": "{{ subscription.snssai.sd }}",
+                  "sd": "{{ subscription.snssai.sd | lower }}",
                 {% endif %}
                 },
                 "smPolicyDnnData": { "{{ subscription.dnn.name }}": { "dnn": "{{ subscription.dnn.name }}" } }

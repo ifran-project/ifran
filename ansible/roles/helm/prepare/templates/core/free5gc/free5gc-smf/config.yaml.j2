@@ -42,7 +42,7 @@ configuration:
     - sNssai: # S-NSSAI (Single Network Slice Selection Assistance Information)
         sst: {{ slice.sst }} # Slice/Service Type (uinteger, range: 0~255)
 {% if slice.sd %}
-        sd: '{{ slice.sd }}' # Slice Differentiator (3 bytes hex string, range: 000000~FFFFFF)
+        sd: '{{ slice.sd | lower }}' # Slice Differentiator (3 bytes hex string, range: 000000~FFFFFF)
 {% endif %}
       dnnInfos: # DNN information list
 {% for dnn in slice.dnns.values() %}
@@ -94,7 +94,7 @@ configuration:
           - sNssai: # S-NSSAI (Single Network Slice Selection Assistance Information)
               sst: {{ slice.sst }} # Slice/Service Type (uinteger, range: 0~255)
 {% if slice.sd %}
-              sd: '{{ slice.sd }}' # Slice Differentiator (3 bytes hex string, range: 000000~FFFFFF)
+              sd: '{{ slice.sd | lower }}' # Slice Differentiator (3 bytes hex string, range: 000000~FFFFFF)
 {% endif %}
             dnnUpfInfoList: # DNN information list for this S-NSSAI
 {% for dnn in slice.dnns.values() %}

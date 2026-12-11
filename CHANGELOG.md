@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Free5GC PDU session failures for slices whose SD contains letters (e.g. `FFFFFF`): the SD is rendered in lowercase in the AMF, NSSF and SMF configurations and in the subscriber data, as free5gc matches it as a case-sensitive string.
+
 ## [0.0.7] - 2026-11-26
 
 ### Added
