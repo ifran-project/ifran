@@ -16,7 +16,6 @@
       email: "{{ reservation_params.email }}"
       password: "{{ reservation_params.password }}"
     status_code: 200
-    validate_certs: false         # XXX: remove, just for local tests
   register: token_response
   when: not r2lab_token | default(None)
 
