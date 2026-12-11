@@ -23,6 +23,7 @@ from pydantic import (
     Field,
     IPvAnyAddress,
     TypeAdapter,
+    SecretStr,
     computed_field,
     field_validator,
     model_validator,
@@ -56,10 +57,10 @@ class SSHInfo(StrictBaseModel):
     private_key_file: ResolvedPath | None = Field(default=None)
     """Path to SSH private key."""
 
-    password: str | None = Field(default=None)
+    password: SecretStr | None = Field(default=None)
     """SSH password."""
 
-    sudo_password: str | None = Field(default=None)
+    sudo_password: SecretStr | None = Field(default=None)
     """SSH sudo password."""
 
     extra_args: str | None = Field(default=None)
@@ -362,7 +363,7 @@ class UnifiedRadioParams(GenericProvisionerParams):
     base_url: URL = Field(default=TypeAdapter(URL).validate_python("https://bi.theblueprintfactory.org/devices/api/v1"))
     """Base URL of the unified radio management API."""
 
-    token: str | None = Field(default=None)
+    token: SecretStr | None = Field(default=None)
     """Valid API token. If None, a token will be generated from the given 'token_params'."""
 
     token_params: UnifiedRadioTokenParams | None = Field(default_factory=UnifiedRadioTokenParams)
@@ -386,7 +387,7 @@ class R2LabReservationParams(GenericReservationParams):
     email: str = Field()
     """R2Lab user's email address."""
 
-    password: str = Field()
+    password: SecretStr = Field()
     """R2Lab user's password address."""
 
 
