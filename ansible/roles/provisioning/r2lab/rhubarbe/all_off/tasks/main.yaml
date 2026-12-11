@@ -28,9 +28,3 @@
   ansible.builtin.set_stats:
     data:
       info: "{{ resource_info_resp.json.rhubarbe_command.stdout_lines }}"
-
-- name: Print information saved in stats for all-off
-  ansible.builtin.debug:
-    msg:
-      resource_info_resp: "{{ resource_info_resp.json }}"
-

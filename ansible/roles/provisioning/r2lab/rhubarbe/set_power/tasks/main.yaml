@@ -41,13 +41,3 @@
       ssh_info: "{{ resource_info_resp.json.device_info.ssh_info }}"
       responded_to_ping: "{{ resource_info_resp.json.responded_to_ping }}"
       responded_to_ssh: "{{ resource_info_resp.json.responded_to_ssh }}"
-
-- name: Print information saved in stats for '{{ resource_name }}'
-  ansible.builtin.debug:
-    msg:
-      state: "{{ resource_info_resp.json.state }}"
-      ips: "{{ resource_info_resp.json.device_info.ips }}"
-      ssh_info: "{{ resource_info_resp.json.device_info.ssh_info }}"
-      responded_to_ping: "{{ resource_info_resp.json.responded_to_ping }}"
-      responded_to_ssh: "{{ resource_info_resp.json.responded_to_ssh }}"
-
