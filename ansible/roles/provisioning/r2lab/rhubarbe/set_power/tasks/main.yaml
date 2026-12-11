@@ -1,0 +1,53 @@
+# rhubarbe provisioner rhubarbe role.
+#  switch `resource_name` ON or OFF and return connectivity information
+
+# Input:
+# - r2lab_token: str                                  # valid r2lab access token
+# - resource_name: str
+# - base_url: URL                            # Base URL of the rhubarbe REST API
+# - force: bool = True       # force shutdown before switching on (default True)
+# - power_state: PowerState                                # desired final state 
+
+# Output: 
+# - state: PowerState                                     # ON | OFF | UNKNOWN
+# - ips: list[str]
+# - ssh_info: SSHInfo | None
+# - responded_to_ping: bool
+# - responded_to_ssh: bool
+---
+- name: Get r2lab access token
+  ansible.builtin.include_role:
+    name: provisioning/r2lab/get_token
+    public: true # share role vars for next tasks (r2lab_token)
+
+- name: Power {{ power_state }}  '{{ resource_name }}'
+  ansible.builtin.uri:
+    url: "{{ base_url }}/{{ resource_name }}/power?force={{ force | default(True) }}"
+    method: PUT
+    headers:
+      Authorization: "Bearer {{ r2lab_token }}"
+    body_format: json
+    body:
+      state: "{{ power_state }}"
+    status_code: 200
+    timeout: 300 # power on/off takes some time
+  register: resource_info_resp
+  
+- name: Return information for '{{ resource_name }}'
+  ansible.builtin.set_stats:
+    data:
+      state: "{{ resource_info_resp.json.state }}"
+      ips: "{{ resource_info_resp.json.device_info.ips }}"
+      ssh_info: "{{ resource_info_resp.json.device_info.ssh_info }}"
+      responded_to_ping: "{{ resource_info_resp.json.responded_to_ping }}"
+      responded_to_ssh: "{{ resource_info_resp.json.responded_to_ssh }}"
+
+- name: Print information saved in stats for '{{ resource_name }}'
+  ansible.builtin.debug:
+    msg:
+      state: "{{ resource_info_resp.json.state }}"
+      ips: "{{ resource_info_resp.json.device_info.ips }}"
+      ssh_info: "{{ resource_info_resp.json.device_info.ssh_info }}"
+      responded_to_ping: "{{ resource_info_resp.json.responded_to_ping }}"
+      responded_to_ssh: "{{ resource_info_resp.json.responded_to_ssh }}"
+
