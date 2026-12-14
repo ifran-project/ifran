@@ -70,7 +70,7 @@ configuration:
 {% for slice in plmn.snssaiList %}
         - sst: {{ slice.sst }} # Slice/Service Type (uinteger, range: 0~255)
 {% if slice.sd %}
-          sd: '{{ slice.sd }}' # Slice Differentiator (3 bytes hex string, range: 000000~FFFFFF)
+          sd: '{{ slice.sd | lower }}' # Slice Differentiator (3 bytes hex string, range: 000000~FFFFFF)
 {% endif %}
 {% endfor %}
 {% endfor %}
