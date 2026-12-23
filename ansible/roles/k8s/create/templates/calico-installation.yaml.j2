@@ -7,6 +7,10 @@ spec:
     type: Calico
   calicoNetwork:
     bgp: Disabled
+{% if calico_node_address == "node_internal_ip" %}
+    nodeAddressAutodetectionV4:
+      kubernetes: NodeInternalIP
+{% endif %}
     ipPools:
       - cidr: {{ pod_network_cidr }}
         encapsulation: VXLAN
