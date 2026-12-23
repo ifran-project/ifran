@@ -7,7 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `routes` on Multus interfaces, rendered in the NetworkAttachmentDefinition of the OAI and OCUDU gNB and DU charts.
+
 ### Fixed
+- USRP N300/N320: the RU address is passed to UHD as `mgmt_addr` instead of `addr`, which sent the data to the management port.
 - Free5GC PDU session failures for slices whose SD contains letters (e.g. `FFFFFF`): the SD is rendered in lowercase in the AMF, NSSF and SMF configurations and in the subscriber data, as free5gc matches it as a case-sensitive string.
 
 ## [0.0.7] - 2026-11-26

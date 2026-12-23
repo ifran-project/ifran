@@ -123,6 +123,17 @@ RADIO_TYPE_BY_RU: dict[RUVendor | None, dict[RUModel | None, str]] = {
 }
 
 
+def uhd_address_args(ru: Any) -> str:
+    """UHD address of a networked USRP.
+
+    The N300/N320 are declared by their management address (RJ45): UHD gets the address of their data port (SFP+)
+    at discovery, while addr would send the data to the management port ("Connection refused").
+    """
+    if ru.model in (USRPModel.N300, USRPModel.N320):
+        return f"mgmt_addr={ru.ips[0]}"
+    return f"addr={ru.ips[0]}"
+
+
 def nr_arfcn_to_frequency_hz(arfcn: int) -> int:
     """Convert an NR-ARFCN to its reference frequency in Hz as per 3GPP TS 38.104 chapter 5.4.2.1."""
 
@@ -252,7 +263,7 @@ def derive_oai_ran_config(  # noqa: C901, PLR0912
         "radio": RADIO_TYPE_BY_RU.get(getattr(ru, "vendor", None), {}).get(getattr(ru, "model", None), ""),  # type: ignore
         "additional_flags": additional_flags,
         "sdr_addrs": (
-            f"addr={ru.ips[0]},clock_source={ru.clockSource},time_source={ru.timeSource}"  # type: ignore
+            f"{uhd_address_args(ru)},clock_source={ru.clockSource},time_source={ru.timeSource}"  # type: ignore
             if ru.type is RUType.REAL and ru.ips and ru.vendor is not RUVendor.AW2S  # type: ignore
             else None
         ),
@@ -284,7 +295,7 @@ def derive_ocudu_ran_config(
             device_args = "type=b200,num_recv_frames=64,num_send_frames=64"
         elif ru.ips:  # type: ignore
             device_args = (
-                f"addr={ru.ips[0]},"  # type: ignore
+                f"{uhd_address_args(ru)},"  # type: ignore
                 f"clock_source={ru.clockSource},time_source={ru.timeSource}"  # type: ignore
             )
             if component_deployment.advanced_config.master_clock_rate is not None:
@@ -423,7 +434,7 @@ def derive_oai_ue_config(  # noqa: C901, PLR0912
             if ru.model in [USRPModel.B210, USRPModel.B205]:  # type: ignore
                 sdr_addrs = "type=b200,num_recv_frames=64,num_send_frames=64"
             elif ru.ips:  # type: ignore
-                sdr_addrs = f"addr={ru.ips[0]},clock_source={ru.clockSource},time_source={ru.timeSource}"  # type: ignore
+                sdr_addrs = f"{uhd_address_args(ru)},clock_source={ru.clockSource},time_source={ru.timeSource}"  # type: ignore
 
         derived = {
             "dl_carrier_freq_hz": dl_carrier_freq_hz if adv_conf.rf_freq is None else adv_conf.rf_freq,  # rf_freq
@@ -477,7 +488,7 @@ def derive_srsue_ue_config(
                 device_args = "type=b200,num_recv_frames=64,num_send_frames=64"
             elif ru.ips:  # type: ignore
                 device_args = (
-                    f"addr={ru.ips[0]},"  # type: ignore
+                    f"{uhd_address_args(ru)},"  # type: ignore
                     f"clock_source={ru.clockSource},time_source={ru.timeSource}"  # type: ignore
                 )
                 if adv_conf.master_clock_rate is not None:
