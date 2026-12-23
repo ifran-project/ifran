@@ -116,6 +116,15 @@ multus:
       ipAdd: "{{ iface.ip_address }}"
 {% endif %}
       netmask: "{{ iface.netmask }}"
+{% for route in iface.routes %}
+{% if loop.first %}
+      routes:
+{% endif %}
+        - dst: "{{ route.dst }}"
+{% if route.gw %}
+          gw: "{{ route.gw }}"
+{% endif %}
+{% endfor %}
 {% if iface.default_route %}
       defaultRoute: "{{ iface.gateway }}"
 {% elif iface.gateway %}

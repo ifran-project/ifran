@@ -265,6 +265,16 @@ class ResourceRequirements(StrictBaseModel):
     """Maximum compute resources."""
 
 
+class MultusRoute(StrictBaseModel):
+    """Route added to the pod through a Multus interface."""
+
+    dst: str = Field()
+    """Destination subnet (CIDR)."""
+
+    gw: str | None = Field(default=None)
+    """Gateway; none: the destination is on the link of the interface."""
+
+
 class MultusInterface(StrictBaseModel):
     """Multus network attachment configuration."""
 
@@ -300,6 +310,9 @@ class MultusInterface(StrictBaseModel):
 
     default_route: bool = Field(default=False)
     """Whether this interface provides the pod default route."""
+
+    routes: list[MultusRoute] = Field(default_factory=list)
+    """Routes added to the pod through this interface."""
 
     dns_servers: list[IPvAnyAddress] = Field(default_factory=list)
     """DNS servers reachable through this interface."""
