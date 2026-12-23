@@ -8,6 +8,7 @@
 # - pod_network_cidr: IPvAnyNetwork
 # - service_cidr: IPvAnyNetwork
 # - calico_version: str
+# - calico_node_address: str
 # - install_multus: bool
 # - multus_version: str
 # - enable_cni_dhcp: bool
