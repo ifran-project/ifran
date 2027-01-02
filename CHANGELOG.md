@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- `calico_node_address` Kubernetes parameter: `node_internal_ip` makes Calico use the kubelet address of each node instead of the first address found, for nodes with several interfaces up.
+- `calico_node_address` Kubernetes parameter: `node_internal_ip` makes Calico use the kubelet address of each node instead of the first address found, and `can_reach_master` the source address of its route to the master node, for nodes with several interfaces up.
 
 ### Fixed
 - Free5GC PDU session failures for slices whose SD contains letters (e.g. `FFFFFF`): the SD is rendered in lowercase in the AMF, NSSF and SMF configurations and in the subscriber data, as free5gc matches it as a case-sensitive string.

@@ -133,9 +133,10 @@ class K8SParams(StrictBaseModel):
     calico_version: str = Field(default="3.32.1", pattern=SEM_VER_PATTERN)
     """Calico CNI version."""
 
-    calico_node_address: Literal["first_found", "node_internal_ip"] = Field(default="first_found")
-    """Address that Calico takes on each node for its tunnels: the first one found (Calico default) or the kubelet
-    address (InternalIP), for nodes with several interfaces up."""
+    calico_node_address: Literal["first_found", "node_internal_ip", "can_reach_master"] = Field(default="first_found")
+    """Address that Calico takes on each node for its tunnels: the first one found (Calico default), the kubelet
+    address (InternalIP) or the source address of the route to the master node, for nodes with several interfaces
+    up."""
 
     install_multus: bool = Field(default=True)
     """If True, Multus CNI will be deployed on the cluster."""

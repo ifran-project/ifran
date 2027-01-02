@@ -60,6 +60,14 @@
     state: present
     src: https://raw.githubusercontent.com/projectcalico/calico/v{{ calico_version }}/manifests/tigera-operator.yaml
 
+# Kubelet address (InternalIP) of the master node, that every node reaches
+- name: Read the InternalIP of master node '{{ node.name }}' for Calico
+  kubernetes.core.k8s_info:
+    kind: Node
+    name: "{{ node.name }}"
+  register: master_node_info
+  when: calico_node_address == "can_reach_master"
+
 - name: Write Calico installation resource on '{{ node.name }}'
   ansible.builtin.template:
     src: calico-installation.yaml.j2
